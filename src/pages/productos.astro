@@ -1,0 +1,108 @@
+---
+import HeroBanner from '../components/HeroBanner.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Layout from '../layouts/Layout.astro';
+
+const whatsappUrl = 'https://wa.me/REEMPLAZAR_CON_NUMERO';
+
+const categories = [
+	{
+		id: 'pan-dulce',
+		label: 'Los favoritos',
+		name: 'Pan dulce mexicano',
+		description: 'Un clásico para acompañar el cafecito o compartir en familia.',
+		image: '/images/01-conchas.webp',
+		alt: 'Conchas mexicanas de distintos sabores',
+		products: ['Conchas', 'Cuernitos', 'Orejas', 'Marranitos', 'Besos', 'Chilindrinas', 'Bigotes', 'Moños'],
+	},
+	{
+		id: 'panaderia-clasica',
+		label: 'De todos los días',
+		name: 'Panadería clásica',
+		description: 'Panes y antojitos horneados para disfrutar a cualquier hora.',
+		image: '/images/10-pan-de-muerto.webp',
+		alt: 'Pan de muerto tradicional espolvoreado con azúcar',
+		products: ['Bolillo', 'Telera', 'Pan de muerto', 'Rosca de Reyes', 'Empanadas', 'Donas'],
+	},
+	{
+		id: 'tradicionales',
+		label: 'Recetas de siempre',
+		name: 'Panes tradicionales',
+		description: 'Sabores de nuestra panadería mexicana, incluyendo ladrillos de manteca.',
+		image: '/images/14-ladrillos.webp',
+		alt: 'Ladrillos de manteca recién horneados',
+		products: ['Garibaldi', 'Piedras', 'Cocoles', 'Rebanadas', 'Nidos', 'Pan de nata', 'Ladrillos de manteca'],
+	},
+	{
+		id: 'pizza',
+		label: 'Hecha en casa',
+		name: 'Pizza casera',
+		description: 'También preparamos pizza casera. Escríbenos para conocer los detalles.',
+		image: '/images/pizza-casera.webp',
+		alt: 'Pizza casera recién salida del horno',
+		products: ['Pizza casera'],
+	},
+];
+---
+
+<Layout
+	title="Productos — Panadería Rosy"
+	description="Conoce el pan dulce mexicano, los panes tradicionales y la pizza casera de Panadería Rosy."
+>
+	<SiteHeader />
+
+	<main>
+		<HeroBanner
+			id="productos-inicio"
+			eyebrow="Del horno a tu mesa"
+			lead="Algo rico para"
+			emphasis="cada antojo."
+			description="Pan mexicano de todos los días, recetas tradicionales y pizza hecha en casa."
+			ctaLabel="Explora el menú"
+			ctaHref="#categorias"
+			caption="Hecho con cariño en Panadería Rosy"
+			imageAlt="Pan dulce recién horneado en el mostrador de la panadería"
+		/>
+
+		<section class="catalog section-wrap" id="categorias" aria-labelledby="catalog-title">
+			<div class="catalog-intro">
+				<p class="eyebrow"><span></span> Nuestro menú</p>
+				<h2 id="catalog-title">Recién hecho, <em>para compartir.</em></h2>
+				<p>Encuentra tus favoritos y escríbenos por WhatsApp para hacer tu pedido.</p>
+			</div>
+
+			<div class="category-grid">
+				{categories.map((category) => (
+					<article class="category-card" id={category.id}>
+						<div class="category-image">
+							<img src={category.image} alt={category.alt} loading="lazy" />
+							<span class="category-label">{category.label}</span>
+						</div>
+						<div class="category-content">
+							<h3>{category.name}</h3>
+							<p>{category.description}</p>
+							<ul>
+								{category.products.map((product) => <li>{product}</li>)}
+							</ul>
+							<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-link">
+								Pregunta por WhatsApp <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="whatsapp-callout" aria-labelledby="whatsapp-title">
+			<div class="callout-decoration" aria-hidden="true">✳</div>
+			<p class="eyebrow eyebrow-light"><span></span> ¿Se te antojó?</p>
+			<h2 id="whatsapp-title">Tu próximo favorito<br /><em>está a un mensajito.</em></h2>
+			<a class="button button-light" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+				Pide por WhatsApp <span aria-hidden="true">↗</span>
+			</a>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>

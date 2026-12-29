@@ -1,0 +1,46 @@
+---
+interface Props {
+	id?: string;
+	eyebrow: string;
+	lead: string;
+	emphasis: string;
+	description: string;
+	ctaLabel: string;
+	ctaHref: string;
+	caption: string;
+	imageAlt: string;
+}
+
+const {
+	id = 'inicio',
+	eyebrow,
+	lead,
+	emphasis,
+	description,
+	ctaLabel,
+	ctaHref,
+	caption,
+	imageAlt,
+} = Astro.props;
+---
+
+<section class="hero" id={id} aria-label="Panadería Rosy">
+	<div class="hero-main">
+		<img
+			class="hero-main-image"
+			src="/images/hero-bakery.webp"
+			alt={imageAlt}
+			fetchpriority="high"
+		/>
+		<div class="hero-overlay"></div>
+		<div class="hero-copy">
+			<p class="eyebrow eyebrow-light"><span></span>{eyebrow}</p>
+			<h1>{lead}<br /><em>{emphasis}</em></h1>
+			<p>{description}</p>
+			<a class="button button-light" href={ctaHref}>
+				{ctaLabel} <span aria-hidden="true">→</span>
+			</a>
+		</div>
+		<span class="hero-caption">{caption}</span>
+	</div>
+</section>
