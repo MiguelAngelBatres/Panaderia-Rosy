@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import HeroBanner from '../components/HeroBanner.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { siteBaseUrl } from '../utils/siteBaseUrl';
 
 const whatsappUrl = 'https://wa.me/REEMPLAZAR_CON_NUMERO';
 
@@ -10,25 +11,25 @@ const products = [
 	{
 		name: 'Conchas',
 		description: 'El clásico pan dulce con cubierta azucarada.',
-		image: '/images/01-conchas.webp',
+		image: `${siteBaseUrl}images/01-conchas.webp`,
 		alt: 'Charola surtida de conchas mexicanas',
 	},
 	{
 		name: 'Orejas',
 		description: 'Hojaldre crujiente con un toque de azúcar.',
-		image: '/images/03-orejas.webp',
+		image: `${siteBaseUrl}images/03-orejas.webp`,
 		alt: 'Oreja de hojaldre sobre una tabla de madera',
 	},
 	{
 		name: 'Pan de muerto',
 		description: 'Una tradición para compartir en familia.',
-		image: '/images/10-pan-de-muerto.webp',
+		image: `${siteBaseUrl}images/10-pan-de-muerto.webp`,
 		alt: 'Pan de muerto espolvoreado con azúcar',
 	},
 	{
 		name: 'Rosca de Reyes',
 		description: 'Para reunirse alrededor de la mesa.',
-		image: '/images/11-rosca-de-reyes.webp',
+		image: `${siteBaseUrl}images/11-rosca-de-reyes.webp`,
 		alt: 'Rosca de Reyes decorada con fruta',
 	},
 ];
@@ -36,47 +37,47 @@ const products = [
 const gallery = [
 	{
 		name: 'Bigotes',
-		image: '/images/06-bigotes.webp',
+		image: `${siteBaseUrl}images/06-bigotes.webp`,
 		alt: 'Pieza de pan dulce hojaldrado',
 	},
 	{
 		name: 'Marranitos',
-		image: '/images/07-marranitos.webp',
+		image: `${siteBaseUrl}images/07-marranitos.webp`,
 		alt: 'Pan dulce tradicional de la panadería',
 	},
 	{
 		name: 'Moños',
-		image: '/images/08-monos.webp',
+		image: `${siteBaseUrl}images/08-monos.webp`,
 		alt: 'Pan dulce mexicano de forma alargada',
 	},
 	{
 		name: 'Bolillo',
-		image: '/images/09-bolillo.webp',
+		image: `${siteBaseUrl}images/09-bolillo.webp`,
 		alt: 'Bolillo de corteza dorada',
 	},
 	{
 		name: 'Empanadas',
-		image: '/images/12-empanadas.webp',
+		image: `${siteBaseUrl}images/12-empanadas.webp`,
 		alt: 'Empanadas dulces recién horneadas',
 	},
 	{
 		name: 'Donas',
-		image: '/images/13-donas.webp',
+		image: `${siteBaseUrl}images/13-donas.webp`,
 		alt: 'Donas cubiertas de azúcar y chocolate',
 	},
 	{
 		name: 'Ladrillos de manteca',
-		image: '/images/14-ladrillos.webp',
+		image: `${siteBaseUrl}images/14-ladrillos.webp`,
 		alt: 'Ladrillo de manteca de la panadería',
 	},
 	{
 		name: 'Cocoles',
-		image: '/images/15-cocoles.webp',
+		image: `${siteBaseUrl}images/15-cocoles.webp`,
 		alt: 'Cocol espolvoreado con ajonjolí',
 	},
 	{
 		name: 'Rebanadas',
-		image: '/images/16-rebanadas.webp',
+		image: `${siteBaseUrl}images/16-rebanadas.webp`,
 		alt: 'Rebanada de pan dulce con azúcar',
 	},
 ];
@@ -92,7 +93,7 @@ const gallery = [
 			emphasis="un día bonito."
 			description="Pan dulce mexicano, hecho con cariño para compartir en casa."
 			ctaLabel="Conoce nuestros panes"
-			ctaHref="/productos/#categorias"
+			ctaHref={`${siteBaseUrl}productos/#categorias`}
 			caption="Conchas y chilindrinas, recién horneadas"
 			imageAlt="Una persona acomoda conchas y pan dulce en el mostrador"
 		/>
@@ -100,7 +101,7 @@ const gallery = [
 		<article class="feature-card">
 			<div class="feature-photo">
 				<img
-					src="/images/04-besos.webp"
+					src={`${siteBaseUrl}images/04-besos.webp`}
 					alt="Besos de pan dulce para compartir"
 					loading="lazy"
 				/>
@@ -158,7 +159,7 @@ const gallery = [
 		<section class="story section-wrap" id="nosotros" aria-labelledby="story-title">
 			<div class="story-photo">
 				<img
-					src="/images/02-cuernitos.webp"
+					src={`${siteBaseUrl}images/02-cuernitos.webp`}
 					alt="Cuernitos dorados recién horneados"
 					loading="lazy"
 				/>

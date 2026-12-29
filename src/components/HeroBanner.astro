@@ -1,4 +1,6 @@
 ---
+import { siteBaseUrl } from '../utils/siteBaseUrl';
+
 interface Props {
 	id?: string;
 	eyebrow: string;
@@ -28,7 +30,7 @@ const {
 	<div class="hero-main">
 		<img
 			class="hero-main-image"
-			src="/images/hero-bakery.webp"
+			src={`${siteBaseUrl}images/hero-bakery.webp`}
 			alt={imageAlt}
 			fetchpriority="high"
 		/>

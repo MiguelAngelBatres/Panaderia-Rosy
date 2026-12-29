@@ -3,6 +3,7 @@ import HeroBanner from '../components/HeroBanner.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Layout from '../layouts/Layout.astro';
+import { siteBaseUrl } from '../utils/siteBaseUrl';
 
 const whatsappUrl = 'https://wa.me/REEMPLAZAR_CON_NUMERO';
 
@@ -12,7 +13,7 @@ const categories = [
 		label: 'Los favoritos',
 		name: 'Pan dulce mexicano',
 		description: 'Un clásico para acompañar el cafecito o compartir en familia.',
-		image: '/images/01-conchas.webp',
+		image: `${siteBaseUrl}images/01-conchas.webp`,
 		alt: 'Conchas mexicanas de distintos sabores',
 		products: ['Conchas', 'Cuernitos', 'Orejas', 'Marranitos', 'Besos', 'Chilindrinas', 'Bigotes', 'Moños'],
 	},
@@ -21,7 +22,7 @@ const categories = [
 		label: 'De todos los días',
 		name: 'Panadería clásica',
 		description: 'Panes y antojitos horneados para disfrutar a cualquier hora.',
-		image: '/images/10-pan-de-muerto.webp',
+		image: `${siteBaseUrl}images/10-pan-de-muerto.webp`,
 		alt: 'Pan de muerto tradicional espolvoreado con azúcar',
 		products: ['Bolillo', 'Telera', 'Pan de muerto', 'Rosca de Reyes', 'Empanadas', 'Donas'],
 	},
@@ -30,7 +31,7 @@ const categories = [
 		label: 'Recetas de siempre',
 		name: 'Panes tradicionales',
 		description: 'Sabores de nuestra panadería mexicana, incluyendo ladrillos de manteca.',
-		image: '/images/14-ladrillos.webp',
+		image: `${siteBaseUrl}images/14-ladrillos.webp`,
 		alt: 'Ladrillos de manteca recién horneados',
 		products: ['Garibaldi', 'Piedras', 'Cocoles', 'Rebanadas', 'Nidos', 'Pan de nata', 'Ladrillos de manteca'],
 	},
@@ -39,7 +40,7 @@ const categories = [
 		label: 'Hecha en casa',
 		name: 'Pizza casera',
 		description: 'También preparamos pizza casera. Escríbenos para conocer los detalles.',
-		image: '/images/pizza-casera.webp',
+		image: `${siteBaseUrl}images/pizza-casera.webp`,
 		alt: 'Pizza casera recién salida del horno',
 		products: ['Pizza casera'],
 	},

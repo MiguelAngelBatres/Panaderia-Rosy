@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import playfairDisplayFont from '../assets/fonts/playfair-display-latin.woff2';
+import { siteBaseUrl } from '../utils/siteBaseUrl';
 
 interface Props {
 	title?: string;
@@ -19,13 +21,13 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link
 			rel="preload"
-			href="/fonts/playfair-display-latin.woff2"
+			href={playfairDisplayFont}
 			as="font"
 			type="font/woff2"
 			crossorigin
 		/>
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href={`${siteBaseUrl}favicon.svg`} />
+		<link rel="icon" href={`${siteBaseUrl}favicon.ico`} />
 		<meta name="generator" content={Astro.generator} />
 		<meta
 			name="description"
